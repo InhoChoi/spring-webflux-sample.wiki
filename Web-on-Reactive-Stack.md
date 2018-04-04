@@ -78,6 +78,7 @@ Blocking API
 - Reactor, Rxjava는 둘다 Operatetor publihserOn을 사용할수가 있다.
 
 ## Spring boot 2.0 Webflux
-- 기본적으로 spring boot 2.0 webflux가 적용이 되어있다.
+- spring boot 2.0를 이용하여 spring webflux를 적용을 할수 있다.
+
 https://projects.spring.io/spring-boot/
 https://docs.spring.io/spring-boot/docs/2.0.0.RELEASE/reference/htmlsingle/#boot-features-webflux
