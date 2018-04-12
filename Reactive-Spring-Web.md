@@ -74,5 +74,5 @@ Publisher가 아래 같은 경우인 경우에는 Json으로 변경이 된다.
 - [Proxy(프락시) 환경에서 client IP 를 얻기 위한 X-Forwarded-For(XFF) http header](https://www.lesstif.com/pages/viewpage.action?pageId=20775886)
 
 ### CORS
-- CORS
+- CorsFilter
 - [HTTP 접근 제어](https://developer.mozilla.org/ko/docs/Web/HTTP/Access_control_CORS)
