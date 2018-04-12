@@ -29,7 +29,7 @@ server.start();
 - [WebExceptionHandler](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/web/server/WebExceptionHandler.html), [WebFilter](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/web/server/WebFilter.html), [WebHandler](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/web/server/WebHandler.html)
 - WebHttpHandlerBuilder를 통해 chain을 조립을 할수 있다.
 
-### Form Data
+### Form Data / Mutipart Data
 - ServerWebExchange 객체를 통해 form data, multipart data를 접근을 할수 있따.
 ```
 Mono<MultiValueMap<String, String>> getFormData();
