@@ -42,10 +42,33 @@ Mono<MultiValueMap<String, Part>> getMultipartData();
 ## Message Codes
 - Spring Web module
   - [HttpMessageReader](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/http/codec/HttpMessageReader.html), [HttpMessageWriter](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/http/codec/HttpMessageWriter.html)
-  - webclient를 사용할때의 client 에서 사용되는 인터페이스
-  - Configure Inteface: ClientCodecConfigurer 
 - Spring core
   - [Encoder](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/core/codec/Encoder.html), [Decoder](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/core/codec/Decoder.html)
-  - Service Side에서 사용되는 인터페이스
-  -  Configure Interface : ServerCodecConfigurer
+  - Spring core에서는 byte[], ByteBuffer, DataBuffer[] 등의 Encoder와 Decoder는 미리 구현이 되어 있다.
+- Configure Interface : ServerCodecConfigurer, ClientCodecConfigurer 
 
+
+### Jackson
+- JSON
+Publisher가 아래 같은 경우인 경우에는 Json으로 변경이 된다.
+- Publisher가 Mono인 경우
+- media type이 application/stream+json 이거나 application/stream_x-jackson-smile 인경우
+- Flux#collectoToList()을 이용하여 리스트를 모으고 배열을 리턴하는 경우
+  - Publihser의 데이터가 유한한 경우일것이라고 생각이 됨.
+- 참고 : Json 인경우에는 결국 String 타입으로 변경이 되는데 low level로는 CharSeuqenceEncoder를 사용한다.
+- 참고 : Flux<String>인데 Json array으로 리턴을 하고 싶으면 Flux#collectoList()의 메서드를 사용해서 Mono<List<string>>으로 리턴해야 된다.
+
+### Http Streamming
+- Flux
+- media-type : "text/event-stream", "application/stream+json"
+- 위에 Jackson 경우의 array list의 수가 유한한 경우지만 stream인 경우에는 무한인 경우
+
+## Filters
+- WebHandler Api로서 interception-style before and after logic
+- [WebFluxConfig](https://docs.spring.io/spring/docs/current/spring-framework-reference/web-reactive.html#webflux-config)에서 등록할수 있다.
+- @Order를 사용해서 순서를 정할수가 있다.
+
+### Forawded Headers
+- ForwardedHeaderFilter
+- "X-Forwarded-Host", "X-Forwarded-Port", and "X-Forwarded-Proto"
+- [Proxy(프락시) 환경에서 client IP 를 얻기 위한 X-Forwarded-For(XFF) http header](https://www.lesstif.com/pages/viewpage.action?pageId=20775886)
