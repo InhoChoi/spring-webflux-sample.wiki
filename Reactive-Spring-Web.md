@@ -40,4 +40,12 @@ Mono<MultiValueMap<String, Part>> getMultipartData();
 
 
 ## Message Codes
+- Spring Web module
+  - [HttpMessageReader](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/http/codec/HttpMessageReader.html), [HttpMessageWriter](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/http/codec/HttpMessageWriter.html)
+  - webclient를 사용할때의 client 에서 사용되는 인터페이스
+  - Configure Inteface: ClientCodecConfigurer 
+- Spring core
+  - [Encoder](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/core/codec/Encoder.html), [Decoder](https://docs.spring.io/spring-framework/docs/5.0.5.RELEASE/javadoc-api/org/springframework/core/codec/Decoder.html)
+  - Service Side에서 사용되는 인터페이스
+  -  Configure Interface : ServerCodecConfigurer
 
