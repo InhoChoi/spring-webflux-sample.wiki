@@ -76,3 +76,11 @@ Publisher가 아래 같은 경우인 경우에는 Json으로 변경이 된다.
 ### CORS
 - CorsFilter
 - [HTTP 접근 제어](https://developer.mozilla.org/ko/docs/Web/HTTP/Access_control_CORS)
+
+## Exception
+- WebHandler API
+- WebExceptionHandler
+- Webflux Config을 통해 등록을 할수 있다.
+- @Order를 통해 순서를 정할수가 있다.
+- ResponseStatusExceptionHandler
+- WebFluxResponseStatusExceptionHandler
